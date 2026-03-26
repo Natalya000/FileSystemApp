@@ -1,0 +1,100 @@
+﻿<Window x:Class="FileSystemApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FileSystemApp"
+        mc:Ignorable="d"
+        Title="Файловая система" Width="600" SizeToContent="Height"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="400"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- 1. панель инструментов -->
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="50"/>
+            </Grid.RowDefinitions>
+        
+        
+        <StackPanel Orientation="Horizontal">
+            <Button Name="UpBtn" Content="⬆️ Наверх"  Click="UpBtn_Click"/>
+            <Button Name="RefreshBtn" Content="🔃 Обновить" Margin="20 0 0 0" Click="RefreshBtn_Click"/>
+        </StackPanel>
+        
+        <StackPanel Grid.Row="2" Orientation="Horizontal">
+            <Button Name="CreateFolderBtn" Content="📂 Создать папку" Click="CreateFolderBtn_Click"/>
+            <Button Name="CreateFileBtn" Content="📄 Создать файл" Margin="20 0 0 0" Click="CreateFileBtn_Click"/>
+        </StackPanel>
+        
+        <StackPanel Grid.Row="4" Orientation="Horizontal">
+            <Button Name="CopyBtn" Content="📋 Копировать" Click="CopyBtn_Click"/>
+            <Button Name="PasteBtn" Content="📑 Вставить" Margin="20 0 0 0" Click="PasteBtn_Click"/>
+            <Button Name="RemoveBtn" Content="🗑️ Удалить" Margin="20 0 0 0" Click="RemoveBtn_Click"/>
+        </StackPanel>
+        </Grid>
+        <!-- 2. адресная строка -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox Name="SearchTb"/>
+
+            <Button Name="SearchBtn" Grid.Column="2" Content="🔍 Поиск" Click="SearchBtn_Click"/>
+        </Grid>
+        <!-- 3. список файлов -->
+        <ListBox Name="ElementsLb" Grid.Row="4" SelectionChanged="ElementsLb_SelectionChanged" 
+                 MouseDoubleClick="ElementsLb_MouseDoubleClick" HorizontalContentAlignment="Stretch">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="210"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="1*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0" Text="{Binding Icon}"/>
+
+                        <TextBlock Grid.Column="2" FontSize="16" TextWrapping="Wrap" Text="{Binding Name}"/>
+
+                        <TextBlock Grid.Column="4" FontSize="16" HorizontalAlignment="Right" Text="{Binding SizeText}"/>
+
+                        <TextBlock Grid.Column="6" FontSize="16" HorizontalAlignment="Right" Text="{Binding DateText}"/>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <!-- 4. информация -->
+        <Grid Grid.Row="6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Name="ElementCountTbl" FontSize="15" Text="Кол-во элементов"/>
+
+            <TextBlock Name="StatusTbl" FontSize="15" Grid.Column="2" Text="Выбранный элемент"/>
+        </Grid>
+    </Grid>
+</Window>
